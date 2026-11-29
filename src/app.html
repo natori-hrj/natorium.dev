@@ -5,7 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="author" content="natori" />
 		<meta name="color-scheme" content="light dark" />
-		<meta name="theme-color" content="#f8f8f8" />
+		<meta name="theme-color" content="#f5f2eb" />
 		<script nonce="%sveltekit.nonce%">
 			(() => {
 				let theme;
@@ -20,7 +20,7 @@
 				const dark =
 					theme === 'dark' ||
 					(theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-				document.querySelector('meta[name="theme-color"]').content = dark ? '#171717' : '#f8f8f8';
+				document.querySelector('meta[name="theme-color"]').content = dark ? '#191816' : '#f5f2eb';
 			})();
 		</script>
 		<link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico" />

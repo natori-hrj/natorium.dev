@@ -1,9 +1,8 @@
 <script lang="ts">
 	import './layout.css';
-	import Observatory from '#lib/components/Observatory.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { page } from '$app/state';
-	import { resolve } from '$app/paths';
+	import { asset, resolve } from '$app/paths';
 	import { siteName } from '#lib/site';
 
 	let { children } = $props();
@@ -22,23 +21,30 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="site">
 	<header class="masthead">
-		<Observatory />
-		<div class="header-row">
+		<div class="masthead-top">
 			<a class="wordmark" href={resolve('/')}>{siteName}</a>
-			<nav aria-label="Main navigation">
-				{#each links as { route, label } (route)}
-					<a
-						href={resolve(route)}
-						aria-current={page.route.id === route
-							? 'page'
-							: route === '/blog' && page.route.id === '/blog/[slug]'
-								? 'location'
-								: undefined}>{label}</a
-					>
-				{/each}
-				<ThemeToggle />
-			</nav>
+			<ThemeToggle />
 		</div>
+		<img
+			class="masthead-image"
+			src={asset('masthead.webp')}
+			alt=""
+			width="1200"
+			height="400"
+			fetchpriority="high"
+		/>
+		<nav class="masthead-nav" aria-label="Main navigation">
+			{#each links as { route, label } (route)}
+				<a
+					href={resolve(route)}
+					aria-current={page.route.id === route
+						? 'page'
+						: route === '/blog' && page.route.id === '/blog/[slug]'
+							? 'location'
+							: undefined}>{label}</a
+				>
+			{/each}
+		</nav>
 	</header>
 
 	<main id="main" tabindex="-1">
