@@ -4,7 +4,7 @@ date: '2026-06-16'
 author: 'natori'
 description: 'I moved to an internal AI enablement team: what changed, what comes next, and how I want to work.'
 tags: ['Team', 'Career', 'AI']
-published: true
+published: false
 ---
 
 On June 16, 2026, I moved to an internal AI enablement team.
