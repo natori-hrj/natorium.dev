@@ -1,85 +1,53 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { fade } from 'svelte/transition';
-	import { Moon, Sun } from 'lucide-svelte';
 
-	let isDark = $state(
-		typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
-	);
+	let ready = $state(false);
+	let dark = $state(false);
 
-	const getPreferredTheme = () => {
-		const savedTheme = localStorage.getItem('theme');
-		const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-
-		return savedTheme === 'dark' || (!savedTheme && prefersDark);
-	};
+	let sync: () => void;
 
 	onMount(() => {
-		isDark = getPreferredTheme();
-
-		if (isDark) {
-			document.documentElement.classList.add('dark');
-			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#000000');
-		} else {
-			document.documentElement.classList.remove('dark');
-			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ffffff');
-		}
+		const osTheme = matchMedia('(prefers-color-scheme: dark)');
+		sync = () => {
+			const theme = document.documentElement.dataset.theme;
+			dark = theme ? theme === 'dark' : osTheme.matches;
+			document
+				.querySelector('meta[name="theme-color"]')
+				?.setAttribute('content', getComputedStyle(document.body).backgroundColor);
+		};
+		sync();
+		ready = true;
+		osTheme.addEventListener('change', sync);
+		return () => osTheme.removeEventListener('change', sync);
 	});
 
-	const toggleTheme = () => {
-		isDark = !isDark;
-
-		if (isDark) {
-			document.documentElement.classList.add('dark');
-			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#000000');
-			localStorage.setItem('theme', 'dark');
-		} else {
-			document.documentElement.classList.remove('dark');
-			document.querySelector('meta[name="theme-color"]')?.setAttribute('content', '#ffffff');
-			localStorage.setItem('theme', 'light');
+	function toggle() {
+		const theme = dark ? 'light' : 'dark';
+		document.documentElement.dataset.theme = theme;
+		try {
+			localStorage.setItem('theme', theme);
+		} catch {
+			// The choice still applies in this document.
 		}
-	};
+		sync();
+	}
 </script>
 
-<button
-	onclick={toggleTheme}
-	class="relative appearance-none overflow-hidden rounded-full border border-black bg-white p-2 text-black transition-colors duration-200 hover:bg-black hover:text-white active:scale-95 dark:border-white dark:bg-black dark:text-white dark:hover:bg-white dark:hover:text-black"
-	aria-label="Toggle theme"
->
-	<div class="relative h-5 w-5">
-		{#if isDark}
-			<div
-				in:fade={{ duration: 200 }}
-				out:fade={{ duration: 200 }}
-				class="rotate-in absolute inset-0"
-			>
-				<Moon size={20} />
-			</div>
-		{:else}
-			<div
-				in:fade={{ duration: 200 }}
-				out:fade={{ duration: 200 }}
-				class="rotate-in absolute inset-0"
-			>
-				<Sun size={20} />
-			</div>
-		{/if}
-	</div>
-</button>
+{#if ready}
+	<button type="button" aria-label="Dark theme" aria-pressed={dark} onclick={toggle}>
+		<svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+			<circle cx="10" cy="10" r="7.75" stroke="currentColor" stroke-width="1.5" />
+			<path d="M10 2.25a7.75 7.75 0 0 0 0 15.5Z" fill="currentColor" />
+		</svg>
+	</button>
+{/if}
 
 <style>
-	@keyframes rotateIn {
-		from {
-			transform: rotate(-180deg) scale(0.8);
-			opacity: 0;
-		}
-		to {
-			transform: rotate(0deg) scale(1);
-			opacity: 1;
-		}
-	}
-
-	.rotate-in {
-		animation: rotateIn 0.3s ease-out;
+	button {
+		display: inline-grid;
+		place-items: center;
+		min-width: 44px;
+		min-height: 44px;
+		cursor: pointer;
 	}
 </style>

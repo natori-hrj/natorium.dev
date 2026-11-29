@@ -7,8 +7,6 @@ tags: ['SvelteKit', 'Web development', 'Frontend']
 published: true
 ---
 
-# Building a personal site with SvelteKit
-
 I built this personal site with SvelteKit. This post shares what I learned along the way.
 
 ## Why I built it

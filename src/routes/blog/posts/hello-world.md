@@ -7,7 +7,7 @@ tags: ['Notes', 'Intro']
 published: true
 ---
 
-# Welcome
+## Welcome
 
 I plan to write about technical topics and things I learn along the way.
 

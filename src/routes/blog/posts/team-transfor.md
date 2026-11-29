@@ -7,8 +7,6 @@ tags: ['Team', 'Career', 'AI']
 published: true
 ---
 
-# Moving to an AI enablement team
-
 On June 16, 2026, I moved to an internal AI enablement team.
 It felt like a good milestone, so I wanted to write down what changed and what I hope to work on next.
 
