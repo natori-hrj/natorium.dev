@@ -101,9 +101,18 @@ a:hover {
 }
 
 .masthead-image {
-	display: block;
-	width: 100%;
-	height: auto;
+	aspect-ratio: 3 / 1;
+	background: var(--masthead-light) center / contain no-repeat;
+}
+
+:root[data-theme='dark'] .masthead-image {
+	background-image: var(--masthead-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .masthead-image {
+		background-image: var(--masthead-dark);
+	}
 }
 
 .wordmark,
