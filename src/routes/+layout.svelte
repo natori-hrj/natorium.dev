@@ -25,14 +25,12 @@
 			<a class="wordmark" href={resolve('/')}>{siteName}</a>
 			<ThemeToggle />
 		</div>
-		<img
+		<div
 			class="masthead-image"
-			src={asset('masthead.webp')}
-			alt=""
-			width="1200"
-			height="400"
-			fetchpriority="high"
-		/>
+			aria-hidden="true"
+			style:--masthead-light="url('{asset('masthead.webp')}')"
+			style:--masthead-dark="url('{asset('masthead-dark.webp')}')"
+		></div>
 		<nav class="masthead-nav" aria-label="Main navigation">
 			{#each links as { route, label } (route)}
 				<a

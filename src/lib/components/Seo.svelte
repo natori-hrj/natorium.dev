@@ -12,7 +12,8 @@
 	};
 
 	const imageUrl = `${siteUrl}/social-card.jpg`;
-	const imageAlt = 'A portrait drawn in letters, numbers and symbols on a dark background.';
+	const imageAlt =
+		'An illustration of a person with glasses looking up at gold stars over a snowy village.';
 
 	let {
 		title,
