@@ -4,7 +4,7 @@ date: '2026-01-10'
 author: 'natori'
 description: 'What I learned while building a personal site with SvelteKit.'
 tags: ['SvelteKit', 'Web development', 'Frontend']
-published: true
+published: false
 ---
 
 I built this personal site with SvelteKit. This post shares what I learned along the way.
