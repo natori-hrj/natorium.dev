@@ -4,30 +4,27 @@
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<meta name="author" content="natori" />
-		<meta name="theme-color" content="#000000" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" content="#f8f8f8" />
 		<script nonce="%sveltekit.nonce%">
 			(() => {
+				let theme;
 				try {
-					const savedTheme = localStorage.getItem('theme');
-					const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-					const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-
-					document.documentElement.classList.toggle('dark', isDark);
-					document
-						.querySelector('meta[name="theme-color"]')
-						?.setAttribute('content', isDark ? '#000000' : '#ffffff');
+					theme = localStorage.getItem('theme');
 				} catch {
-					// Use the light theme if browser storage or media queries are unavailable.
+					// A blocked store leaves the OS preference in charge.
 				}
+				if (theme === 'light' || theme === 'dark') {
+					document.documentElement.dataset.theme = theme;
+				}
+				const dark =
+					theme === 'dark' ||
+					(theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+				document.querySelector('meta[name="theme-color"]').content = dark ? '#171717' : '#f8f8f8';
 			})();
 		</script>
-		<link rel="icon" type="image/png" href="/profile.png" />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-			rel="stylesheet"
-		/>
+		<link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico" />
+		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
 		%sveltekit.head%
 	</head>

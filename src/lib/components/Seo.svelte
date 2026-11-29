@@ -1,32 +1,30 @@
 <script lang="ts">
+	import { siteName, siteUrl } from '#lib/site';
+
 	type SeoProps = {
 		title: string;
 		description: string;
 		path: string;
 		type?: 'website' | 'article';
-		image?: string;
-		imageAlt?: string;
 		publishedTime?: string;
 		tags?: string[];
+		lang?: string;
 	};
 
-	const siteUrl = 'https://natorium.dev';
-	const defaultImage = '/profile.png';
-	const defaultImageAlt = "natori's black-and-white profile illustration";
+	const imageUrl = `${siteUrl}/social-card.jpg`;
+	const imageAlt = 'A portrait drawn in letters, numbers and symbols on a dark background.';
 
 	let {
 		title,
 		description,
 		path,
 		type = 'website',
-		image = defaultImage,
-		imageAlt = defaultImageAlt,
 		publishedTime,
-		tags = []
+		tags = [],
+		lang = 'en'
 	}: SeoProps = $props();
 
 	const canonicalUrl = $derived(`${siteUrl}${path}`);
-	const imageUrl = $derived(image.startsWith('http') ? image : `${siteUrl}${image}`);
 </script>
 
 <svelte:head>
@@ -36,17 +34,17 @@
 
 	<meta property="og:type" content={type} />
 	<meta property="og:title" content={title} />
-	<meta property="og:site_name" content="natori's Site" />
+	<meta property="og:site_name" content={siteName} />
 	<meta property="og:description" content={description} />
 	<meta property="og:url" content={canonicalUrl} />
-	<meta property="og:locale" content="en_US" />
+	<meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'} />
 	<meta property="og:image" content={imageUrl} />
 	<meta property="og:image:type" content="image/jpeg" />
-	<meta property="og:image:width" content="1254" />
-	<meta property="og:image:height" content="1254" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
 	<meta property="og:image:alt" content={imageAlt} />
 
-	<meta name="twitter:card" content="summary" />
+	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="twitter:title" content={title} />
 	<meta name="twitter:description" content={description} />
 	<meta name="twitter:creator" content="@nator1_hrj" />

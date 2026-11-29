@@ -5,7 +5,23 @@ export type BlogPostMetadata = {
 	description?: string;
 	tags?: string[];
 	published?: boolean;
+	lang?: string;
 };
+
+export type PublishedPost = BlogPostMetadata & { slug: string; description: string };
+
+export function postDate(date: string) {
+	return new Date(`${date}T00:00:00Z`);
+}
+
+const dateFormatter = new Intl.DateTimeFormat('en-US', {
+	dateStyle: 'medium',
+	timeZone: 'UTC'
+});
+
+export function formatPostDate(date: string) {
+	return dateFormatter.format(postDate(date));
+}
 
 const WORDS_PER_MINUTE = 200;
 const CJK_CHARACTERS_PER_MINUTE = 500;

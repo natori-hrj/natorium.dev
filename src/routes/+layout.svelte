@@ -1,80 +1,56 @@
 <script lang="ts">
 	import './layout.css';
+	import Observatory from '#lib/components/Observatory.svelte';
 	import ThemeToggle from '#lib/components/ThemeToggle.svelte';
 	import { page } from '$app/state';
 	import { resolve } from '$app/paths';
-	import { onNavigate } from '$app/navigation';
-	import { injectAnalytics } from '@vercel/analytics/sveltekit';
+	import { siteName } from '#lib/site';
 
 	let { children } = $props();
 
-	// Vercel Web Analytics. Tracks page views, including client-side navigation.
-	// Events are sent only in production; local development sends nothing.
-	injectAnalytics();
-
-	// iOS-style push/pop transitions. Back navigation (popstate, delta<0) slides in the opposite direction.
-	onNavigate((navigation) => {
-		if (!document.startViewTransition) return;
-
-		const isBack = navigation.type === 'popstate' && navigation.delta < 0;
-		document.documentElement.dataset.nav = isBack ? 'back' : 'forward';
-
-		return new Promise((resolve) => {
-			document.startViewTransition(async () => {
-				resolve();
-				await navigation.complete;
-			});
-		});
-	});
-
-	const navLinks = [
-		{ href: '/blog', label: 'Blog' },
-		{ href: '/projects', label: 'Projects' },
-		{ href: '/tech-stack', label: 'Tech Stack' },
-		{ href: '/uses', label: 'Uses' },
-		{ href: '/about', label: 'About' }
+	const links = [
+		{ route: '/blog', label: 'blog' },
+		{ route: '/projects', label: 'projects' },
+		{ route: '/about', label: 'about' }
 	] as const;
 </script>
 
-<div
-	class="site-rails pointer-events-none fixed inset-y-0 left-1/2 z-0 hidden w-[calc(100%-2rem)] max-w-6xl -translate-x-1/2 border-x border-dashed border-black/10 lg:block dark:border-white/10"
-	aria-hidden="true"
-></div>
+<svelte:head>
+	<link rel="alternate" type="application/rss+xml" title={siteName} href={resolve('/rss.xml')} />
+</svelte:head>
 
-<header class="site-header sticky top-0 z-50" style="view-transition-name: header;">
-	<!-- Allow the navigation to wrap on narrow screens so the page never overflows horizontally. -->
-	<div
-		class="relative z-10 mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-2 px-5 py-3"
-	>
-		<a
-			href={resolve('/')}
-			class="press inline-flex items-center gap-2 text-sm font-bold tracking-[0.18em] uppercase transition-opacity hover:opacity-60 sm:text-base"
-		>
-			<img
-				src="/profile.png"
-				alt=""
-				aria-hidden="true"
-				class="h-10 w-8 rounded-lg object-cover object-[center_30%]"
-			/>
-			<span>natori</span>
-		</a>
-		<nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm sm:text-base">
-			{#each navLinks as link (link.href)}
-				<a
-					href={resolve(link.href)}
-					aria-current={page.url.pathname.startsWith(link.href) ? 'page' : undefined}
-					class="press font-medium text-black/60 transition-opacity hover:opacity-100 aria-[current=page]:text-black aria-[current=page]:underline aria-[current=page]:underline-offset-4 dark:text-white/65 dark:aria-[current=page]:text-white"
-					>{link.label}</a
-				>
-			{/each}
-			<ThemeToggle />
-		</nav>
-	</div>
-</header>
+<a class="skip" href="#main">Skip to content</a>
+<div class="site">
+	<header class="masthead">
+		<Observatory />
+		<div class="header-row">
+			<a class="wordmark" href={resolve('/')}>{siteName}</a>
+			<nav aria-label="Main navigation">
+				{#each links as { route, label } (route)}
+					<a
+						href={resolve(route)}
+						aria-current={page.route.id === route
+							? 'page'
+							: route === '/blog' && page.route.id === '/blog/[slug]'
+								? 'location'
+								: undefined}>{label}</a
+					>
+				{/each}
+				<ThemeToggle />
+			</nav>
+		</div>
+	</header>
 
-<!-- Keep the content centered with comfortable page-level spacing. -->
-<div class="relative z-10 mx-auto max-w-6xl px-5 pt-8 pb-12 antialiased">
-	<main style="view-transition-name: page;">
+	<main id="main" tabindex="-1">
 		{@render children()}
 	</main>
+
+	<footer class="site-footer" id="contact">
+		<div>
+			<a href="https://github.com/natori-hrj">GitHub</a>
+			<a href="https://x.com/nator1_hrj">X</a>
+			<a href={resolve('/rss.xml')}>RSS</a>
+		</div>
+		<span>natorium.dev</span>
+	</footer>
 </div>

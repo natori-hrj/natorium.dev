@@ -4,7 +4,7 @@
 	"version": "0.0.1",
 	"type": "module",
 	"imports": {
-		"#lib/blog": "./src/lib/blog.ts",
+		"#lib/*": "./src/lib/*.ts",
 		"#lib/components/*": "./src/lib/components/*"
 	},
 	"scripts": {
@@ -41,10 +41,6 @@
 		"typescript": "^6.0.0",
 		"typescript-eslint": "^8.72.1",
 		"vite": "^8.3.5"
-	},
-	"dependencies": {
-		"@vercel/analytics": "2.1.0-canary.5",
-		"lucide-svelte": "^0.562.0"
 	},
 	"overrides": {
 		"cookie": "^2.0.1",
