@@ -71,7 +71,7 @@
 		--tw-prose-kbd: var(--fg);
 		--tw-prose-code: var(--fg);
 		--tw-prose-pre-code: var(--fg);
-		--tw-prose-pre-bg: light-dark(#eeecea, #252321);
+		--tw-prose-pre-bg: light-dark(#eee7dc, #26231e);
 		--tw-prose-th-borders: var(--line);
 		--tw-prose-td-borders: var(--soft-line);
 		max-width: none;
