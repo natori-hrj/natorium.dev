@@ -8,8 +8,8 @@ export const projects = [
 		name: 'herdr-lazy',
 		description: 'Reproducible plugin management for Herdr.',
 		url: 'https://github.com/natori-hrj/herdr-lazy'
-  },
-  {
+	},
+	{
 		name: 'zako',
 		description: 'A small Go web framework with no external dependencies.',
 		url: 'https://github.com/natori-hrj/zako'
@@ -18,7 +18,7 @@ export const projects = [
 		name: 'nstack',
 		description: 'Engineering workflows for agent-assisted development.',
 		url: 'https://github.com/natori-hrj/nstack'
-	},
+	}
 ];
 
 export const contributions = [

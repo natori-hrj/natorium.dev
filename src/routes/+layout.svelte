@@ -15,6 +15,9 @@
 </script>
 
 <svelte:head>
+	{#if import.meta.env.PROD}
+		<script defer src="/_vercel/insights/script.js"></script>
+	{/if}
 	<link rel="alternate" type="application/rss+xml" title={siteName} href={resolve('/rss.xml')} />
 </svelte:head>
 
