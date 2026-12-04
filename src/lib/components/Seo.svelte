@@ -11,7 +11,7 @@
 		lang?: string;
 	};
 
-	const imageUrl = `${siteUrl}/social-card.jpg`;
+	const imageUrl = `${siteUrl}/social-card-v2.jpg`;
 	const imageAlt =
 		'An illustration of a person with glasses looking up at gold stars over a snowy village.';
 
