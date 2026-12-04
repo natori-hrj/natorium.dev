@@ -26,6 +26,17 @@
 		<link rel="icon" type="image/x-icon" sizes="16x16 32x32" href="/favicon.ico" />
 		<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
+		<script nonce="%sveltekit.nonce%">
+			// Register before the analytics script sends its first page view.
+			window.vaq ??= [];
+			window.vaq.push([
+				'beforeSend',
+				(event) => {
+					const { origin, pathname } = new URL(event.url);
+					return { ...event, url: origin + pathname };
+				}
+			]);
+		</script>
 		%sveltekit.head%
 	</head>
 	<body data-sveltekit-preload-data="hover">
