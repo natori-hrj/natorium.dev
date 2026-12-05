@@ -55,7 +55,7 @@
 	<footer class="site-footer" id="contact">
 		<div>
 			<a href="https://github.com/natori-hrj">GitHub</a>
-			<a href="https://x.com/nator1_hrj">X</a>
+			<a href="https://x.com/natorium_dev">X</a>
 			<a href={resolve('/rss.xml')}>RSS</a>
 		</div>
 		<span>natorium.dev</span>
