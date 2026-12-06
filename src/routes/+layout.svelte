@@ -9,6 +9,7 @@
 
 	const links = [
 		{ route: '/blog', label: 'blog' },
+		{ route: '/notes', label: 'notes' },
 		{ route: '/projects', label: 'projects' },
 		{ route: '/about', label: 'about' }
 	] as const;
@@ -40,7 +41,7 @@
 					href={resolve(route)}
 					aria-current={page.route.id === route
 						? 'page'
-						: route === '/blog' && page.route.id === '/blog/[slug]'
+						: page.route.id?.startsWith(`${route}/`)
 							? 'location'
 							: undefined}>{label}</a
 				>

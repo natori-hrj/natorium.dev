@@ -1,7 +1,8 @@
 import { publishedPosts } from '#lib/blog.server';
-import { escapeXml, postUrl, siteUrl } from '#lib/site';
+import { publishedNotes } from '#lib/notes.server';
+import { escapeXml, notePath, postUrl, siteUrl } from '#lib/site';
 
-const pages = ['', '/blog', '/projects', '/about'];
+const pages = ['', '/blog', '/notes', '/projects', '/about'];
 
 export function GET() {
 	const entries = [
@@ -9,6 +10,9 @@ export function GET() {
 		...publishedPosts.map(
 			({ slug, date }) =>
 				`  <url><loc>${escapeXml(postUrl(slug))}</loc><lastmod>${escapeXml(date)}</lastmod></url>`
+		),
+		...publishedNotes.map(
+			({ slug }) => `  <url><loc>${escapeXml(siteUrl + notePath(slug))}</loc></url>`
 		)
 	];
 
