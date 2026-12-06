@@ -11,6 +11,10 @@ export function postUrl(slug: string) {
 	return `${siteUrl}${postPath(slug)}`;
 }
 
+export function notePath(slug: string) {
+	return `/notes/${encodeURIComponent(slug)}`;
+}
+
 export function escapeXml(value: string) {
 	return value
 		.replaceAll('&', '&amp;')

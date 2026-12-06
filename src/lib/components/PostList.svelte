@@ -1,15 +1,23 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import { formatPostDate, type PublishedPost } from '#lib/blog';
+	import { formatPostDate } from '#lib/blog';
 
-	let { posts, heading = 'h2' }: { posts: PublishedPost[]; heading?: 'h2' | 'h3' } = $props();
+	let {
+		posts,
+		heading = 'h2',
+		route = '/blog/[slug]'
+	}: {
+		posts: { slug: string; date: string; title: string }[];
+		heading?: 'h2' | 'h3';
+		route?: '/blog/[slug]' | '/notes/[slug]';
+	} = $props();
 </script>
 
 <ul class="site-list" role="list">
 	{#each posts as { slug, title, date } (slug)}
 		<li>
 			<svelte:element this={heading} class="post-title">
-				<a href={resolve('/blog/[slug]', { slug })}>{title}</a>
+				<a href={resolve(route, { slug })}>{title}</a>
 			</svelte:element>
 			<time datetime={date}>{formatPostDate(date)}</time>
 		</li>

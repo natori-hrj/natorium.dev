@@ -14,6 +14,23 @@ WOFF2 files are distributed with their [SIL Open Font License](static/fonts/LICE
 
 Published Markdown posts need a `description` in their frontmatter for the RSS feed.
 
+## Writing a note
+
+Add a Markdown file in `src/routes/notes/entries/`, for example `2026-12-06-first-note.md`.
+The filename sets the date and URL. You can change the title later and keep the same link.
+Use a different filename for each note written on the same day.
+
+```markdown
+---
+title: '今日気づいたこと'
+---
+
+ここに本文を書く。
+```
+
+Only the title is required in the frontmatter. Add `published: false` to keep a draft private,
+or `lang: ja` to mark Japanese text.
+
 ## Development
 
 ```sh
