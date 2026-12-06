@@ -3,7 +3,7 @@ import type { Component } from 'svelte';
 
 type NoteModule = {
 	default: Component;
-	metadata?: { title?: string; published?: boolean; lang?: string };
+	metadata?: { title?: string; date?: string; published?: boolean; lang?: string };
 };
 
 const files = import.meta.glob<NoteModule>('/src/routes/notes/entries/*.md', { eager: true });
@@ -12,9 +12,11 @@ const notes = Object.entries(files)
 	.filter(([, file]) => file.metadata?.published !== false)
 	.map(([path, file]) => {
 		const slug = path.slice('/src/routes/notes/entries/'.length, -'.md'.length);
-		const date = /^(\d{4}-\d{2}-\d{2})-.+$/.exec(slug)?.[1];
+		const rawDate = file.metadata?.date;
+		// mdsvex serializes unquoted YAML dates as midnight UTC timestamps.
+		const date = typeof rawDate === 'string' ? rawDate.replace(/T00:00:00\.000Z$/, '') : undefined;
 		if (!date || postDate(date).toJSON()?.slice(0, 10) !== date) {
-			throw new Error(`Note "${slug}" needs a YYYY-MM-DD-name.md filename with a valid date.`);
+			throw new Error(`Note "${slug}" needs a valid YYYY-MM-DD date in its frontmatter.`);
 		}
 		const title = file.metadata?.title;
 		if (typeof title !== 'string' || !title.trim()) {
