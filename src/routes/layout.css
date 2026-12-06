@@ -238,10 +238,25 @@ main section > h2 {
 	font-size: 14px;
 }
 
-.site-footer div {
+.footer-nav {
+	flex-basis: 100%;
+	text-transform: capitalize;
 	display: flex;
 	flex-wrap: wrap;
 	gap: 0 16px;
+}
+
+.footer-icons {
+	display: flex;
+}
+
+.footer-icons a {
+	width: 44px;
+	justify-content: center;
+}
+
+.footer-icons a:hover {
+	color: var(--fg);
 }
 
 .site-footer span {

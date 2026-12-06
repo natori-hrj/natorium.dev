@@ -27,3 +27,13 @@
 	<PostList posts={data.posts} heading="h3" />
 	<a class="more" href={resolve('/blog')}>all posts →</a>
 </section>
+
+<section aria-labelledby="notes">
+	<h2 id="notes">recent notes</h2>
+	{#if data.notes.length}
+		<PostList posts={data.notes} heading="h3" route="/notes/[slug]" />
+	{:else}
+		<p>No notes yet.</p>
+	{/if}
+	<a class="more" href={resolve('/notes')}>all notes →</a>
+</section>
