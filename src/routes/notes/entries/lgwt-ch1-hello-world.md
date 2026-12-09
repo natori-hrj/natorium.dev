@@ -1,13 +1,12 @@
 ---
-title: "lgwt ch.1: hello world"
+title: 'lgwt ch.1: hello world'
 date: 2026-12-06
-description: "Notes on *testing.T, t.Run, and testing.TB from Learn Go with Tests."
+description: 'Notes on *testing.T, t.Run, and testing.TB from Learn Go with Tests.'
 ---
 
 Decided to relearn Go from scratch with Learn Go with Tests.  
 I used to write Python before AI, so with Go I've mostly just been vibe coding or copying what AI writes.  
 Time to actually understand it by hand.
-
 
 ### What actually clicked from Chapter 1:
 
