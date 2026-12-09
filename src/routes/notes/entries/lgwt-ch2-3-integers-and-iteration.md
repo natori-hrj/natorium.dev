@@ -1,5 +1,5 @@
 ---
-title: 'Go: integers and iteration'
+title: "lgwt ch.2-3: integers and iteration"
 date: 2026-12-08
 description: 'Notes on Example functions, benchmarks, and strings.Builder from Learn Go with Tests.'
 ---

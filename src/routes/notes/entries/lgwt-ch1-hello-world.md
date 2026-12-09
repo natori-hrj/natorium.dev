@@ -1,5 +1,5 @@
 ---
-title: "Go: testing basics"
+title: "lgwt ch.1: hello world"
 date: 2026-12-06
 description: "Notes on *testing.T, t.Run, and testing.TB from Learn Go with Tests."
 ---
