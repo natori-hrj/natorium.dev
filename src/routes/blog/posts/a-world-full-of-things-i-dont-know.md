@@ -1,7 +1,7 @@
 ---
 title: "A world full of things I don't know"
 description: "A personal reflection on curiosity, reading, different perspectives, and the joy of discovering what I don't know."
-date: "2026-12-07"
+date: '2026-12-07'
 published: true
 ---
 

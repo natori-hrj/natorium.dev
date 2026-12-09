@@ -3,7 +3,13 @@ import type { Component } from 'svelte';
 
 type NoteModule = {
 	default: Component;
-	metadata?: { title?: string; date?: string; published?: boolean; lang?: string };
+	metadata?: {
+		title?: string;
+		description?: string;
+		date?: string;
+		published?: boolean;
+		lang?: string;
+	};
 };
 
 const files = import.meta.glob<NoteModule>('/src/routes/notes/entries/*.md', { eager: true });
@@ -22,7 +28,8 @@ const notes = Object.entries(files)
 		if (typeof title !== 'string' || !title.trim()) {
 			throw new Error(`Note "${slug}" needs a title in its frontmatter.`);
 		}
-		return { slug, date, title, lang: file.metadata?.lang, content: file.default };
+		const description = file.metadata?.description?.trim() || title;
+		return { slug, date, title, description, lang: file.metadata?.lang, content: file.default };
 	})
 	.sort((a, b) => b.date.localeCompare(a.date) || a.slug.localeCompare(b.slug, 'en'));
 

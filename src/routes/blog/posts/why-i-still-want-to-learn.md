@@ -1,7 +1,7 @@
 ---
-title: "Why I still want to learn"
-description: "AI has made software development faster, but my curiosity remains unchanged. A personal reflection on learning and growth in the age of AI."
-date: "2026-12-05"
+title: 'Why I still want to learn'
+description: 'AI has made software development faster, but my curiosity remains unchanged. A personal reflection on learning and growth in the age of AI.'
+date: '2026-12-05'
 published: true
 tags:
   - personal

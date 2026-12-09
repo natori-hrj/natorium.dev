@@ -8,7 +8,7 @@
 
 <Seo
 	title={`${data.metadata.title} — ${siteName}`}
-	description={data.metadata.title}
+	description={data.metadata.description}
 	path={notePath(data.metadata.slug)}
 	type="article"
 	publishedTime={data.metadata.date}

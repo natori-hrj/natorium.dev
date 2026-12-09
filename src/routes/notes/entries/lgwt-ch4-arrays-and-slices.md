@@ -1,7 +1,7 @@
 ---
-title: "lgwt ch.4: arrays and slices"
+title: 'lgwt ch.4: arrays and slices'
 date: 2026-12-09
-description: "Notes on slices, append, slices.Equal, and go test -cover."
+description: 'Notes on slices, append, slices.Equal, and go test -cover.'
 ---
 
 Finished Chapter 4 (Arrays and slices). Slices are way more convenient day to day, though it makes sense why some code actually needs a fixed-size array.
